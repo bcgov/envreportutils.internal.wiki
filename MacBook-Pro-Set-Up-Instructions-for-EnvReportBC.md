@@ -1,29 +1,34 @@
-# Software:
+# MacBook Pro Set-Up Instructions
 
-## Point and click:
-- R
-- RStudio
-- SublimeText
+Instructions for setting up a MacBook Pro in bcgov, tailored for data science workflows used by the [Environmental Reporting BC](http://www2.gov.bc.ca/gov/content?id=FF80E0B985F245CEA62808414D78C41B) team.
+
+
+## Software:
+
+### Point & Click:
+- [R](https://www.r-project.org/)
+- [RStudio](https://www.rstudio.com/)
+- [Sublime Text](http://www.sublimetext.com/) (licence fee, however any text editor can be used, including VSC)
   - Packages (`cmd+shift+p`; MarkdownEditing, Markdown Preview, Gutter Color)
-  - Add the `subl` command-line tool by running this in your terminal:
+  - Add the `subl` command-line tool by running this in your Terminal:
     - `ln -s /Applications/Sublime\ Text.app/Contents/SharedSupport/bin/subl /usr/local/bin/`
-- Visual Studio Code
+- [Visual Studio Code](https://code.visualstudio.com/)
   - Extensions (Docker, Python, R, Git History)
-- Slack\*
-- Inkscape
-- Docker
-- Trello\*
+- [Slack](https://slack.com/)\*
+- [Inkscape](https://inkscape.org/en/)
+- [Docker](https://www.docker.com/)
+- [Trello](https://trello.com/)\*
 - [Meld](https://yousseb.github.io/meld/) - visual file diff tool (alternative to WinMerge)
-- Browsers (Chrome and Firefox)
-- VirtualBox (can also be done via `brew cask install virtualbox`)
+- Browsers (Chrome & Firefox)
+- [VirtualBox](https://www.virtualbox.org/) (can also be done via `brew cask install virtualbox` in the Terminal)
   - Windows IE/Edge VMs can be downloaded [here](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
 - Visual Git tool (SourceTree or Git Kraken)
-- Microsoft Lync - need update [here](https://www.microsoft.com/en-ca/download/details.aspx?id=36517)
+- Microsoft Lync -> need update [here](https://www.microsoft.com/en-ca/download/details.aspx?id=36517)
 - Optional - [Skype for Business](https://support.office.com/en-us/article/Install-Skype-for-Business-8a0d4da8-9d58-44f9-9759-5c8f340cb3fb?ui=en-US&rs=en-US&ad=US#OS_Type=Mac)
 
 \* Available from the Mac App Store
 
-## Software setup tweaks:
+## Software Set-Up & Tweaks
 
 ### Safari:
 - Safari > Preferences > Advanced > Show full website address, Show Develop menu
@@ -38,7 +43,7 @@
   - `defaults write com.apple.desktopservices DSDontWriteNetworkStores true`
 
 
-## Install and configure git
+### Git: Install and configure [git](https://git-scm.com/)
 ```
 git --version # Prompts install of OSX commandline tools, including git
 git config --global user.email andy.teucher@gov.bc.ca
@@ -47,12 +52,12 @@ git config --global core.editor "nano"
 git config --global credential.helper osxkeychain
 ```
 
-### Set up GitHub authorization
-Go to github and [create a new Personal Access Token](https://github.com/settings/tokens). I gave repo, user, and gist access. Copy the key to your clipboard. Now clone a repo from github that you have access to, make a small change, commit and push. Enter your username, and paste the key in the password field. It should now be cached for future operations. More info [here](https://help.github.com/articles/caching-your-github-password-in-git/).
+### GitHub: Set-up [GitHub](https://github.com/) authorization
+Go to GitHub and [create a new Personal Access Token](https://github.com/settings/tokens) with repo, user, and gist access. Copy the key to your clipboard. Now clone a repo from GitHub that you have access to, make a small change, commit and push. Enter your username, and paste the key in the password field. It should now be cached for future operations. More info [here](https://help.github.com/articles/caching-your-github-password-in-git/).
 
-# Homebrew
+## Homebrew
 
-## Install Homebrew
+### Install Homebrew
 ```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
@@ -64,7 +69,9 @@ https://stackoverflow.com/questions/16432071/how-to-fix-homebrew-permissions/164
 sudo chown -R $(whoami) /usr/local 
 ```
 
-### Install a bunch of data-sciency tools (mostly taken from [Bob Rudis' blog](https://rud.is/b/2015/10/22/installing-r-on-os-x-100-homebrew-edition/)
+## Install a bunch of data-sciency tools 
+mostly taken from [Bob Rudis' blog](https://rud.is/b/2015/10/22/installing-r-on-os-x-100-homebrew-edition/)
+
 ```
 brew tap caskroom/cask
  
@@ -99,7 +106,7 @@ brew cask install font-fira-code
 brew install imagemagick
 ```
 
-### Install OpenShift command-line tools:
+## [OpenShift](https://www.openshift.com/): Install OpenShift command-line tools:
 ```
 brew install openshift-cli
 ```
@@ -130,7 +137,7 @@ To do it all at once (this could take a while if big packages are updated)
 brew update && brew upgrade && brew cleanup
 ```
 
-# R
+## R
 
 ### Setup local R library location
 ```
@@ -145,7 +152,7 @@ cd ~
 echo "GITHUB_PAT=<generated_github_pat>" >> .Renviron
 ```
 
-# Homebrew Python 3:
+## Homebrew Python 3:
 - https://www.davidculley.com/installing-python-on-a-mac/
 - https://jakevdp.github.io/blog/2016/08/25/conda-myths-and-misconceptions/
 
@@ -153,7 +160,7 @@ echo "GITHUB_PAT=<generated_github_pat>" >> .Renviron
 brew install python3
 ```
 
-# QGIS:
+## QGIS: Install [QGIS](http://qgis.org/en/site/)
 
 ```
 brew install qgis2
@@ -164,7 +171,7 @@ It will likely complain that it needs addition Python packages at runtime. These
 pip2 install psycopg2 matplotlib pyparsing requests future jinja2 pygments
 ```
 
-# Some shell/git tweaks
+## Some shell/git tweaks
 Add ~/bin to your path as a place to hold custom shell scripts:
 
 ```
@@ -176,7 +183,7 @@ fi" >> .bash_profile
 
 If there is a chance you will be committing with more than one email address on the same computer, you can use this [shell function](https://gist.github.com/ateucher/4d463dfb90171957c071ee2f67484390) along with [this script](https://gist.github.com/ateucher/491732b73b0a7c74752115faa88f998a) to prompt you when you `git clone` or `git init`.
 
-## PostgreSQL/PostGIS setup:
+## PostgreSQL/PostGIS set-up:
 
 Add the following to your `.bashrc` file to set environment variables that are used often for postgis stuff:
 
