@@ -1,0 +1,210 @@
+# Software:
+
+## Point and click:
+- R
+- RStudio
+- SublimeText
+  - Packages (`cmd+shift+p`; MarkdownEditing, Markdown Preview, Gutter Color)
+  - Add the `subl` command-line tool by running this in your terminal:
+    - `ln -s /Applications/Sublime\ Text.app/Contents/SharedSupport/bin/subl /usr/local/bin/`
+- Visual Studio Code
+  - Extensions (Docker, Python, R, Git History)
+- Slack\*
+- Inkscape
+- Docker
+- Trello\*
+- [Meld](https://yousseb.github.io/meld/) - visual file diff tool (alternative to WinMerge)
+- Browsers (Chrome and Firefox)
+- VirtualBox (can also be done via `brew cask install virtualbox`)
+  - Windows IE/Edge VMs can be downloaded [here](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+- Visual Git tool (SourceTree or Git Kraken)
+- Microsoft Lync - need update [here](https://www.microsoft.com/en-ca/download/details.aspx?id=36517)
+- Optional - [Skype for Business](https://support.office.com/en-us/article/Install-Skype-for-Business-8a0d4da8-9d58-44f9-9759-5c8f340cb3fb?ui=en-US&rs=en-US&ad=US#OS_Type=Mac)
+
+\* Available from the Mac App Store
+
+## Software setup tweaks:
+
+### Safari:
+- Safari > Preferences > Advanced > Show full website address, Show Develop menu
+- Safari > View > Show status bar
+
+### Finder:
+- Show dotfiles:
+  - `defaults write com.apple.finder AppleShowAllFiles -bool YES; killall Finder`
+  - To hide them again: `defaults write com.apple.finder AppleShowAllFiles -bool NO; killall Finder`
+  - http://www.macosxtips.co.uk/index_files/quickly-show-hidden-files.php
+- Prevent `._DStore` files from being created on newtwork shares:
+  - `defaults write com.apple.desktopservices DSDontWriteNetworkStores true`
+
+
+## Install and configure git
+```
+git --version # Prompts install of OSX commandline tools, including git
+git config --global user.email andy.teucher@gov.bc.ca
+git config --global user.name "Andy Teucher"
+git config --global core.editor "nano"
+git config --global credential.helper osxkeychain
+```
+
+### Set up GitHub authorization
+Go to github and [create a new Personal Access Token](https://github.com/settings/tokens). I gave repo, user, and gist access. Copy the key to your clipboard. Now clone a repo from github that you have access to, make a small change, commit and push. Enter your username, and paste the key in the password field. It should now be cached for future operations. More info [here](https://help.github.com/articles/caching-your-github-password-in-git/).
+
+# Homebrew
+
+## Install Homebrew
+```
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+### Homebrew Permissions issue:
+https://stackoverflow.com/questions/16432071/how-to-fix-homebrew-permissions/16450503#16450503
+
+```
+sudo chown -R $(whoami) /usr/local 
+```
+
+### Install a bunch of data-sciency tools (mostly taken from [Bob Rudis' blog](https://rud.is/b/2015/10/22/installing-r-on-os-x-100-homebrew-edition/)
+```
+brew tap caskroom/cask
+ 
+brew install Caskroom/cask/xquartz
+brew cask install java
+
+# Tell R where Java is
+R CMD javareconf JAVA_CPPFLAGS=-I/System/Library/Frameworks/JavaVM.framework/Headers
+ 
+# For latex:  (takes a long time)
+brew cask install mactex
+
+# Some libraries for common R packages
+brew install libsvg curl libxml2 boost pandoc v8@3.15
+
+# R spatial stuff (sf etc. takes a long time)
+brew unlink gdal
+brew tap osgeo/osgeo4mac && brew tap --repair
+brew install proj
+brew install geos
+brew install udunits
+brew install gdal2 --with-complete --with-postgresql --with-unsupported --with-armadillo --with-libkml
+brew link --force gdal2
+brew install gdal2-python
+brew install postgis
+
+## Fira-code is a lovely coding font
+brew tap caskroom/fonts
+brew cask install font-fira-code
+
+## imagemagick for command-line image manipulation and use of the 'magick' R package
+brew install imagemagick
+```
+
+### Install OpenShift command-line tools:
+```
+brew install openshift-cli
+```
+
+## Homebrew maintenance:
+To update homebrew and check what packages are available to update:
+```
+brew update
+```
+
+To upgrade packages:
+```
+brew upgrade
+```
+
+To cleanup
+```
+brew cleanup
+```
+
+To help diagnose problems:
+```
+brew doctor
+```
+
+To do it all at once (this could take a while if big packages are updated)
+```
+brew update && brew upgrade && brew cleanup
+```
+
+# R
+
+### Setup local R library location
+```
+cd ~
+mkdir Rlibrary
+echo R_LIBS=~/Rlibrary >> .Renviron
+```
+
+### Set a PAT at github and set GITHUB_PAT in .Renviron (for use in devtools etc)
+```
+cd ~
+echo "GITHUB_PAT=<generated_github_pat>" >> .Renviron
+```
+
+# Homebrew Python 3:
+- https://www.davidculley.com/installing-python-on-a-mac/
+- https://jakevdp.github.io/blog/2016/08/25/conda-myths-and-misconceptions/
+
+```
+brew install python3
+```
+
+# QGIS:
+
+```
+brew install qgis2
+```
+
+It will likely complain that it needs addition Python packages at runtime. These can be installed with:
+```
+pip2 install psycopg2 matplotlib pyparsing requests future jinja2 pygments
+```
+
+# Some shell/git tweaks
+Add ~/bin to your path as a place to hold custom shell scripts:
+
+```
+echo "export PATH=$HOME/bin:$PATH" >> .bashrc
+echo "if [ -f ~/.bashrc ]; then
+   source ~/.bashrc
+fi" >> .bash_profile
+```
+
+If there is a chance you will be committing with more than one email address on the same computer, you can use this [shell function](https://gist.github.com/ateucher/4d463dfb90171957c071ee2f67484390) along with [this script](https://gist.github.com/ateucher/491732b73b0a7c74752115faa88f998a) to prompt you when you `git clone` or `git init`.
+
+## PostgreSQL/PostGIS setup:
+
+Add the following to your `.bashrc` file to set environment variables that are used often for postgis stuff:
+
+```
+# save pg typing
+export PGDATA=/usr/local/var/postgres
+export PGHOST=localhost
+export PGPORT=5432
+# export PGDATABASE=postgis
+export PGUSER=postgres
+
+# Fiona wants PROJ_LIB set
+export PROJ_LIB="/usr/local/share/proj"
+
+alias pg_start='pg_ctl -D $PGDATA -l $PGDATA/server.log start'
+alias pg_stop='pg_ctl -D $PGDATA stop -s -m fast'
+```
+
+## Tune your postgresql installation:
+
+Generate settings here:
+http://pgtune.leopard.in.ua
+
+Then copy into the bottom of `$PGDATA/postgresql.conf`
+
+Then back in the terminal:
+```
+initdb -E utf8 -U postgres -W
+# at the prompt, set superuser password to 'postgres'
+pg_start # start the database (can stop any time with pg_stop)
+```
