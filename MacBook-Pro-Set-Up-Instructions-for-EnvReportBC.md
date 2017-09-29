@@ -1,7 +1,4 @@
-# MacBook Pro Set-Up Instructions
-
 Instructions for setting up a MacBook Pro in bcgov, tailored for data science workflows used by the [Environmental Reporting BC](http://www2.gov.bc.ca/gov/content?id=FF80E0B985F245CEA62808414D78C41B) team.
-
 
 ## Software:
 
@@ -22,6 +19,7 @@ Instructions for setting up a MacBook Pro in bcgov, tailored for data science wo
 - Browsers (Chrome & Firefox)
 - [VirtualBox](https://www.virtualbox.org/) (can also be done via `brew cask install virtualbox` in the Terminal)
   - Windows IE/Edge VMs can be downloaded [here](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+  - For testing websites on Windows 
 - Visual Git tool (SourceTree or Git Kraken)
 - Microsoft Lync -> need update [here](https://www.microsoft.com/en-ca/download/details.aspx?id=36517)
 - Optional - [Skype for Business](https://support.office.com/en-us/article/Install-Skype-for-Business-8a0d4da8-9d58-44f9-9759-5c8f340cb3fb?ui=en-US&rs=en-US&ad=US#OS_Type=Mac)
@@ -215,3 +213,10 @@ initdb -E utf8 -U postgres -W
 # at the prompt, set superuser password to 'postgres'
 pg_start # start the database (can stop any time with pg_stop)
 ```
+
+## Sources:
+- <https://rud.is/b/2015/10/22/installing-r-on-os-x-100-homebrew-edition/>
+- <https://github.com/jennybc/system-setup>
+- <https://github.com/r-spatial/sf#macos>
+- Python: <https://www.davidculley.com/installing-python-on-a-mac/>
+- Git user.email prompting: <http://depressiverobot.com/2015/01/05/git-email.html>
