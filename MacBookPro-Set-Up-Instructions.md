@@ -28,6 +28,12 @@ Instructions for setting up a MacBook Pro in bcgov, tailored for data science wo
 
 ## Software Set-Up & Tweaks
 
+### Changing IDIR password
+- You will receive a reminder from the system when the time to change your IDIR password is nearing.
+- Change your IDIR password at: https://www.pwchange.gov.bc.ca
+- It is a good idea to change your Mac administrator password to match your IDIR password at the same time: **System Preferences -> Users and Groups -> [Your login] -> Password**
+- You will also need to change it in Outlook. **Preferences -> Accounts**
+
 ### Safari:
 - Safari > Preferences > Advanced > Show full website address, Show Develop menu
 - Safari > View > Show status bar
