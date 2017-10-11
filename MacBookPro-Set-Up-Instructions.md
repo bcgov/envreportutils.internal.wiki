@@ -224,5 +224,6 @@ pg_start # start the database (can stop any time with pg_stop)
 - <https://rud.is/b/2015/10/22/installing-r-on-os-x-100-homebrew-edition/>
 - <https://github.com/jennybc/system-setup>
 - <https://github.com/r-spatial/sf#macos>
+- <https://www.karambelkar.info/2017/01/setup-osx-for-r/>
 - Python: <https://www.davidculley.com/installing-python-on-a-mac/>
 - Git user.email prompting: <http://depressiverobot.com/2015/01/05/git-email.html>
