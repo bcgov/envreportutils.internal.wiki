@@ -43,7 +43,7 @@ Instructions for setting up a MacBook Pro in bcgov, tailored for data science wo
   - `defaults write com.apple.finder AppleShowAllFiles -bool YES; killall Finder`
   - To hide them again: `defaults write com.apple.finder AppleShowAllFiles -bool NO; killall Finder`
   - http://www.macosxtips.co.uk/index_files/quickly-show-hidden-files.php
-- Prevent `._DStore` files from being created on newtwork shares:
+- Prevent `._DStore` files from being created on network shares:
   - `defaults write com.apple.desktopservices DSDontWriteNetworkStores true`
 
 
