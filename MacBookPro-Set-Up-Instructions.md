@@ -108,18 +108,17 @@ brew cask install font-fira-code
 
 ## imagemagick for command-line image manipulation and use of the 'magick' R package
 brew install imagemagick
+
+## mapshaper for editing Shapefile, GeoJSON, TopoJSON, CSV and several other data formats, written in JavaScript. 
+## We use `rmapshaper` for most task but `rmapshaper` has a size limit.
+
+brew install node
+npm install -g mapshaper
 ```
 
 ## [OpenShift](https://www.openshift.com/): Install OpenShift command-line tools:
 ```
 brew install openshift-cli
-```
-
-## [mapshaper](https://github.com/mbloch/mapshaper) for editing Shapefile, GeoJSON, TopoJSON, CSV and several other data formats, written in JavaScript. We use `rmapshaper` for most task but `rmapshaper` has a size limit.
-
-```
-brew install node
-npm install -g mapshaper
 ```
 
 ## Homebrew maintenance:
