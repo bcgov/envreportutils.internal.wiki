@@ -39,8 +39,8 @@ Instructions for setting up a MacBook Pro in bcgov, tailored for data science wo
 - Safari > View > Show status bar
 
 ### Finder:
-- Show dotfiles:
-  - `defaults write com.apple.finder AppleShowAllFiles -bool YES; killall Finder`
+- Show dotfiles: Cmd + Shift + `.` OR make them show all the time
+  - In Terminal: `defaults write com.apple.finder AppleShowAllFiles -bool YES; killall Finder`
   - To hide them again: `defaults write com.apple.finder AppleShowAllFiles -bool NO; killall Finder`
   - http://www.macosxtips.co.uk/index_files/quickly-show-hidden-files.php
 - Prevent `._DStore` files from being created on network shares:
