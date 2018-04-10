@@ -229,6 +229,8 @@ My `postgresql.conf` file looks like this:
 # Total Memory (RAM): 16 GB
 # Number of Connections: 5
 
+## NOTE: the number of connections suggested by pgtune caused problems, 
+## so it is commented out and left to the default:
 # max_connections = 5
 shared_buffers = 1GB
 effective_cache_size = 4GB
