@@ -219,6 +219,31 @@ http://pgtune.leopard.in.ua
 
 Then copy into the bottom of `$PGDATA/postgresql.conf`
 
+For me, the `max_connections` setting from pgtune caused problems, so I commented it out. 
+My `postgresql.conf` file looks like this:
+
+```
+# DB Version: 10
+# OS Type: linux
+# DB Type: desktop
+# Total Memory (RAM): 16 GB
+# Number of Connections: 5
+
+# max_connections = 5
+shared_buffers = 1GB
+effective_cache_size = 4GB
+maintenance_work_mem = 1GB
+min_wal_size = 100MB
+max_wal_size = 1GB
+checkpoint_completion_target = 0.5
+wal_buffers = 16MB
+default_statistics_target = 100
+random_page_cost = 1.1
+max_worker_processes = 4
+max_parallel_workers_per_gather = 2
+max_parallel_workers = 4
+``` 
+
 Then back in the terminal:
 ```
 initdb -E utf8 -U postgres -W
