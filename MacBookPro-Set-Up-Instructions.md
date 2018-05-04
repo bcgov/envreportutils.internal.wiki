@@ -242,7 +242,10 @@ wal_buffers = 16MB
 shared_buffers = 4GB
 EOF
 
-echo 'include = pgtune.conf' >> /usr/local/var/postgres/postgresql.conf
+cat << EOF >> /usr/local/var/postgres/postgresql.conf
+# Include custom settings:
+include = 'pgtune.conf'
+EOF
 ```
 
 And then this, to give more system memory:
