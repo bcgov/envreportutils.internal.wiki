@@ -242,8 +242,12 @@ wal_buffers = 16MB
 shared_buffers = 4GB
 EOF
 
-cat 'include = pgtune.conf' >> /usr/local/var/postgres/postgresql.conf
+echo 'include = pgtune.conf' >> /usr/local/var/postgres/postgresql.conf
+```
 
+And then this, to give more system memory:
+
+```
 sudo bash -c 'cat > /etc/sysctl.conf' << EOF
 kern.sysv.shmmax=17179869184
 kern.sysv.shmmin=1
@@ -253,7 +257,6 @@ kern.sysv.shmall=4194304
 kern.maxprocperuid=512
 kern.maxproc=2048
 EOF
-
 ``` 
 
 Then back in the terminal:
