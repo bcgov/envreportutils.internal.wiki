@@ -244,7 +244,7 @@ EOF
 
 cat 'include = pgtune.conf' >> /usr/local/var/postgres/postgresql.conf
 
-sudo cat << EOF > /etc/sysctl.conf
+sudo bash -c 'cat > /etc/sysctl.conf' << EOF
 kern.sysv.shmmax=17179869184
 kern.sysv.shmmin=1
 kern.sysv.shmmni=32
