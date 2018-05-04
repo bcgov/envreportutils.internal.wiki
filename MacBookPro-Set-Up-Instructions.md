@@ -214,36 +214,46 @@ alias pg_stop='pg_ctl -D $PGDATA stop -s -m fast'
 
 ## Tune your postgresql installation:
 
-Generate settings here:
-http://pgtune.leopard.in.ua
-
-Then copy into the bottom of `$PGDATA/postgresql.conf`
-
-For me, the `max_connections` setting from pgtune caused problems, so I commented it out. 
-My `postgresql.conf` file looks like this:
+Run this script in the terminal:
 
 ```
-# DB Version: 10
-# OS Type: linux
-# DB Type: desktop
-# Total Memory (RAM): 16 GB
-# Number of Connections: 5
-
-## NOTE: the number of connections suggested by pgtune caused problems, 
-## so it is commented out and left to the default:
-# max_connections = 5
-shared_buffers = 1GB
-effective_cache_size = 4GB
-maintenance_work_mem = 1GB
-min_wal_size = 100MB
-max_wal_size = 1GB
-checkpoint_completion_target = 0.5
-wal_buffers = 16MB
+cat << EOF > /usr/local/var/postgres/pgtune.conf
+log_timezone = 'Canada/Pacific'
+datestyle = 'iso, mdy'
+timezone = 'Canada/Pacific'
+lc_messages = 'en_US.UTF-8'			# locale for system error message
+lc_monetary = 'en_US.UTF-8'			# locale for monetary formatting
+lc_numeric = 'en_US.UTF-8'			# locale for number formatting
+lc_time = 'en_US.UTF-8'				# locale for time formatting
+default_text_search_config = 'pg_catalog.english'
 default_statistics_target = 100
-random_page_cost = 1.1
-max_worker_processes = 4
-max_parallel_workers_per_gather = 2
-max_parallel_workers = 4
+log_min_duration_statement = 2000
+
+max_connections = 100
+max_locks_per_transaction = 64
+shared_buffers = 128MB			# min 128kB
+dynamic_shared_memory_type = posix
+checkpoint_timeout = 30min		# range 30s-1d
+maintenance_work_mem = 1GB
+effective_cache_size = 6GB
+work_mem = 500MB
+max_wal_size = 10GB
+wal_buffers = 16MB
+shared_buffers = 4GB
+EOF
+
+cat 'include = pgtune.conf' >> /usr/local/var/postgres/postgresql.conf
+
+sudo cat << EOF > /etc/sysctl.conf
+kern.sysv.shmmax=17179869184
+kern.sysv.shmmin=1
+kern.sysv.shmmni=32
+kern.sysv.shmseg=8
+kern.sysv.shmall=4194304
+kern.maxprocperuid=512
+kern.maxproc=2048
+EOF
+
 ``` 
 
 Then back in the terminal:
