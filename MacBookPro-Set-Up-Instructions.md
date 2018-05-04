@@ -280,4 +280,8 @@ pg_start # start the database (can stop any time with pg_stop)
 - <https://www.karambelkar.info/2017/01/setup-osx-for-r/>
 - Python: <https://www.davidculley.com/installing-python-on-a-mac/>
 - Git user.email prompting: <http://depressiverobot.com/2015/01/05/git-email.html>
-- <https://github.com/nvkelso/geo-how-to/wiki/Installing-Open-Source-Geo-Software:-Mac-Edition>
+- Postgres/postgis:
+    - <https://github.com/nvkelso/geo-how-to/wiki/Installing-Open-Source-Geo-Software:-Mac-Edition>
+    - <https://www.postgresql.org/docs/10/static/kernel-resources.html>
+    - <http://big-elephants.com/2012-12/tuning-postgres-on-macos/>
+    - [Simon Norris](https://github.com/smnorris) of [Hillcrest Geographics](https://hillcrestgeo.ca/)
