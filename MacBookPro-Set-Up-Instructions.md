@@ -252,7 +252,7 @@ include = 'pgtune.conf'
 EOF
 ```
 
-And then this, to give more system memory:
+And then this, to give more system memory (You will be prompted for your password):
 
 ```
 sudo bash -c 'cat > /etc/sysctl.conf' << EOF
