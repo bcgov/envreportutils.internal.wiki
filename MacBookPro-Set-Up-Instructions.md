@@ -185,19 +185,22 @@ pip2 install psycopg2 matplotlib pyparsing requests future jinja2 pygments
 Add ~/bin to your path as a place to hold custom shell scripts:
 
 ```
-echo "export PATH=$HOME/bin:$PATH" >> .bashrc
-echo "if [ -f ~/.bashrc ]; then
+echo "export PATH=$HOME/bin:$PATH" >> $HOME/.bashrc
+cat << EOF >> $HOME/.bash_profile
+if [ -f ~/.bashrc ]; then
    source ~/.bashrc
-fi" >> .bash_profile
+fi
+EOF
 ```
 
 If there is a chance you will be committing with more than one email address on the same computer, you can use this [shell function](https://gist.github.com/ateucher/4d463dfb90171957c071ee2f67484390) along with [this script](https://gist.github.com/ateucher/491732b73b0a7c74752115faa88f998a) to prompt you when you `git clone` or `git init`.
 
 ## PostgreSQL/PostGIS set-up:
 
-Add the following to your `.bashrc` file to set environment variables that are used often for postgis stuff:
+Copy and paste (and hit return) the following script, which will set environment variables/create aliases that are used often for postgis stuff:
 
 ```
+cat <<EOF >> $HOME/.bashrc
 # save pg typing
 export PGDATA=/usr/local/var/postgres
 export PGHOST=localhost
@@ -210,11 +213,12 @@ export PROJ_LIB="/usr/local/share/proj"
 
 alias pg_start='pg_ctl -D $PGDATA -l $PGDATA/server.log start'
 alias pg_stop='pg_ctl -D $PGDATA stop -s -m fast'
+EOF
 ```
 
 ## Tune your postgresql installation:
 
-Run this script in the terminal:
+Copy and paste this script in the terminal:
 
 ```
 cat << EOF > /usr/local/var/postgres/pgtune.conf
@@ -276,3 +280,4 @@ pg_start # start the database (can stop any time with pg_stop)
 - <https://www.karambelkar.info/2017/01/setup-osx-for-r/>
 - Python: <https://www.davidculley.com/installing-python-on-a-mac/>
 - Git user.email prompting: <http://depressiverobot.com/2015/01/05/git-email.html>
+- <https://github.com/nvkelso/geo-how-to/wiki/Installing-Open-Source-Geo-Software:-Mac-Edition>
