@@ -101,6 +101,9 @@ brew install gdal2 --with-complete --with-postgresql --with-unsupported --with-a
 brew link --force gdal2
 brew install gdal2-python
 brew install postgis
+# Install ESRI File GDB drivers so can write to .gdb
+# requires you to add `export GDAL_DRIVER_PATH=/usr/local/lib/gdalplugins` to your 
+brew install gdal2-filegdb
 
 ## Fira-code is a lovely coding font
 brew tap caskroom/fonts
@@ -213,6 +216,9 @@ export PROJ_LIB="/usr/local/share/proj"
 
 alias pg_start='pg_ctl -D $PGDATA -l $PGDATA/server.log start'
 alias pg_stop='pg_ctl -D $PGDATA stop -s -m fast'
+
+# Add path to custom gdal drivers (ESRI File GDB)
+export GDAL_DRIVER_PATH=/usr/local/lib/gdalplugins
 EOF
 ```
 
