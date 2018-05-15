@@ -166,7 +166,7 @@ echo "GITHUB_PAT=<generated_github_pat>" >> .Renviron
 ```
 
 ### Install R build tools:
-- This installs the appropriate `clang` and `gfortran` and sets up proper paths for CC, CXX, CXX**, FLIBS, and LDFLAGS in the ~/.R/Makevars file
+- This installs the appropriate `clang` and `gfortran` and sets up proper paths for `CC`, `CXX`, `CXX**`, `FLIBS`, and `LDFLAGS` in the `~/.R/Makevars` file
 - Installation instructions and link to download: https://github.com/coatless/r-macos-rtools
 
 ## Homebrew Python 3:
