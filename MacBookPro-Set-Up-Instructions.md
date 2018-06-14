@@ -88,7 +88,7 @@ R CMD javareconf JAVA_CPPFLAGS=-I/System/Library/Frameworks/JavaVM.framework/Hea
 # For latex:  (takes a long time)
 brew cask install mactex
 
-# For [pandoc citeproc](https://github.com/jgm/pandoc-citeproc)
+# For pandoc citeproc (https://github.com/jgm/pandoc-citeproc)
 brew install pandoc-citeproc
 
 # Some libraries for common R packages
