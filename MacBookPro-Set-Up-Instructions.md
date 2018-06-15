@@ -202,9 +202,9 @@ Add ~/bin to your path as a place to hold custom shell scripts, set editor to na
 ```
 cat << EOF >> $HOME/.bashrc
 # Set editor to nano instead of vi
-"export EDITOR="nano"
+export EDITOR="nano"
 # put custom shell scripts etc in ~/bin dir, make sure available on PATH:
-"export PATH=$HOME/bin:$PATH"
+export PATH=$HOME/bin:$PATH"
 EOF
 
 cat << EOF >> $HOME/.bash_profile
