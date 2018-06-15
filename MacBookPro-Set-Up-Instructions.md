@@ -197,10 +197,16 @@ pip2 install psycopg2 matplotlib pyparsing requests future jinja2 pygments
 ```
 
 ## Some shell/git tweaks
-Add ~/bin to your path as a place to hold custom shell scripts:
+Add ~/bin to your path as a place to hold custom shell scripts, set editor to nano instead of vi:
 
 ```
-echo "export PATH=$HOME/bin:$PATH" >> $HOME/.bashrc
+cat << EOF >> $HOME/.bashrc
+# Set editor to nano instead of vi
+"export EDITOR="nano"
+# put custom shell scripts etc in ~/bin dir, make sure available on PATH:
+"export PATH=$HOME/bin:$PATH"
+EOF
+
 cat << EOF >> $HOME/.bash_profile
 if [ -f ~/.bashrc ]; then
    source ~/.bashrc
