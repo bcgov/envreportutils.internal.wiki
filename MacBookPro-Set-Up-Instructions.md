@@ -158,15 +158,13 @@ brew update && brew upgrade && brew cleanup
 
 ### Setup local R library location
 ```
-cd ~
-mkdir Rlibrary
+cd && mkdir Rlibrary
 echo R_LIBS=~/Rlibrary >> .Renviron
 ```
 
 ### Set a PAT at github and set GITHUB_PAT in .Renviron (for use in devtools etc)
 ```
-cd ~
-echo "GITHUB_PAT=<generated_github_pat>" >> .Renviron
+cd && echo "GITHUB_PAT=<generated_github_pat>" >> .Renviron
 ```
 
 ### Install R build tools:
@@ -183,18 +181,18 @@ echo "GITHUB_PAT=<generated_github_pat>" >> .Renviron
 - https://jakevdp.github.io/blog/2016/08/25/conda-myths-and-misconceptions/
 
 ```
-brew install python3
+brew install python
 ```
 
 ## QGIS: Install [QGIS](http://qgis.org/en/site/)
 
 ```
-brew install qgis2
+brew install qgis3
 ```
 
 It will likely complain that it needs addition Python packages at runtime. These can be installed with:
 ```
-pip2 install psycopg2 matplotlib pyparsing requests future jinja2 pygments
+pip install psycopg2 matplotlib pyparsing requests future jinja2 pygments
 ```
 
 ## Some shell/git tweaks
