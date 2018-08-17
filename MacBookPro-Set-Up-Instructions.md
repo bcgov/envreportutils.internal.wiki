@@ -301,6 +301,7 @@ pg_start # start the database (can stop any time with pg_stop)
 - <https://github.com/jennybc/system-setup>
 - <https://github.com/r-spatial/sf#macos>
 - <https://www.karambelkar.info/2017/01/setup-osx-for-r/>
+- <https://github.com/adamhsparks/setup_macOS_for_R>
 - Python: <https://www.davidculley.com/installing-python-on-a-mac/>
 - Git user.email prompting: <http://depressiverobot.com/2015/01/05/git-email.html>
 - Postgres/postgis:
