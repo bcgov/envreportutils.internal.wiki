@@ -47,6 +47,9 @@ Instructions for setting up a MacBook Pro in bcgov, tailored for data science wo
 - Prevent `._DStore` files from being created on network shares:
   - `defaults write com.apple.desktopservices DSDontWriteNetworkStores true`
 
+### Alfred:
+
+The Alfred App is super handy for quickly opening files/folders <https://www.alfredapp.com/>. You can see a demo and how to tailor the App in this YouTube video [here](https://www.youtube.com/watch?v=boKFxBniUH0).
 
 ### Git: Install and configure [git](https://git-scm.com/)
 ```
