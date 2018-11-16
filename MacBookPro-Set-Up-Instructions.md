@@ -73,6 +73,16 @@ https://stackoverflow.com/questions/16432071/how-to-fix-homebrew-permissions/164
 ```
 sudo chown -R $(whoami) /usr/local 
 ```
+Homebrew permissions issue fix has changed with High Sierra and Mojave <https://github.com/Homebrew/brew/issues/3228>
+
+```
+sudo chown -R $(whoami) $(brew --prefix)/*
+```
+And another fix for after upgrading to Mojave <https://tommcfarlin.com/reinstalling-git-on-mojave/>
+
+```
+xcode-select --install
+```
 
 ## Install a bunch of data-sciency tools 
 mostly taken from [Bob Rudis' blog](https://rud.is/b/2015/10/22/installing-r-on-os-x-100-homebrew-edition/)
