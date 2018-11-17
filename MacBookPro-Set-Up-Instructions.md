@@ -63,6 +63,9 @@ git config --global credential.helper osxkeychain
 ### GitHub: Set-up [GitHub](https://github.com/) authorization
 Go to GitHub and [create a new Personal Access Token](https://github.com/settings/tokens) with repo, user, and gist access. Copy the key to your clipboard. Now clone a repo from GitHub that you have access to, make a small change, commit and push. Enter your username, and paste the key in the password field. It should now be cached for future operations. More info [here](https://help.github.com/articles/caching-your-github-password-in-git/).
 
+### For bcgov-c GitHub
+Go to GitHub and [create a new Personal Access Token](https://github.com/settings/tokens) with repo, user, and gist access. Copy the key to your .Renviron file (which you can access using `usethis::edit_r_environ()`) like this: `GITHUB_PAT=your_token`
+
 ## Homebrew
 
 ### Install Homebrew
