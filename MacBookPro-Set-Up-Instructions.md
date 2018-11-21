@@ -54,8 +54,8 @@ The Alfred App is super handy for quickly opening files/folders <https://www.alf
 ### Git: Install and configure [git](https://git-scm.com/)
 ```
 git --version # Prompts install of OSX commandline tools, including git
-git config --global user.email andy.teucher@gov.bc.ca
-git config --global user.name "Andy Teucher"
+git config --global user.email firstname.lastname@gov.bc.ca
+git config --global user.name "Firstname Lastname"
 git config --global core.editor "nano"
 git config --global credential.helper osxkeychain
 ```
