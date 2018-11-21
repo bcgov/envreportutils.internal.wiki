@@ -21,8 +21,7 @@ Instructions for setting up a MacBook Pro in bcgov, tailored for data science wo
   - Windows IE/Edge VMs can be downloaded [here](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
   - For testing websites on Windows 
 - Visual Git tool (SourceTree or Git Kraken)
-- Microsoft Lync -> need update [here](https://www.microsoft.com/en-ca/download/details.aspx?id=36517)
-- Optional - [Skype for Business](https://support.office.com/en-us/article/Install-Skype-for-Business-8a0d4da8-9d58-44f9-9759-5c8f340cb3fb?ui=en-US&rs=en-US&ad=US#OS_Type=Mac)
+- [Skype for Business](https://support.office.com/en-us/article/Install-Skype-for-Business-8a0d4da8-9d58-44f9-9759-5c8f340cb3fb?ui=en-US&rs=en-US&ad=US#OS_Type=Mac)
 - Cisco AnyConnect VPN - download link and instructions in the [Remote Access User Guide](https://ssbc-client.gov.bc.ca/services/remoteaccess/documents/RemoteAccessUserGuide.pdf)
 
 \* Available from the Mac App Store
@@ -63,10 +62,10 @@ git config --global credential.helper osxkeychain
 ### GitHub: Set-up [GitHub](https://github.com/) authorization
 Go to GitHub and [create a new Personal Access Token](https://github.com/settings/tokens) with repo, user, and gist access. Copy the key to your clipboard. Now clone a repo from GitHub that you have access to, make a small change, commit and push. Enter your username, and paste the key in the password field. It should now be cached for future operations. More info [here](https://help.github.com/articles/caching-your-github-password-in-git/).
 
-### For bcgov-c GitHub
+### For connecting to GitHub through R/Rstudio
 Go to GitHub and [create a new Personal Access Token](https://github.com/settings/tokens) with repo, user, and gist access. Copy the key to your .Renviron file (which you can access using `usethis::edit_r_environ()`) like this: `GITHUB_PAT=your_token`
 
-## Homebrew
+## [Homebrew](https://brew.sh/)
 
 ### Install Homebrew
 ```
@@ -76,11 +75,14 @@ Go to GitHub and [create a new Personal Access Token](https://github.com/setting
 ### Homebrew Permissions issue:
 https://stackoverflow.com/questions/16432071/how-to-fix-homebrew-permissions/16450503#16450503
 
+Homebrew permissions issue fix has changed with High Sierra and Mojave <https://github.com/Homebrew/brew/issues/3228>
+
+High Sierra:
 ```
 sudo chown -R $(whoami) /usr/local 
 ```
-Homebrew permissions issue fix has changed with High Sierra and Mojave <https://github.com/Homebrew/brew/issues/3228>
 
+Mojave:
 ```
 sudo chown -R $(whoami) $(brew --prefix)/*
 ```
@@ -228,9 +230,6 @@ if [ -f ~/.bashrc ]; then
 fi
 EOF
 ```
-
-If there is a chance you will be committing with more than one email address on the same computer, you can use this [shell function](https://gist.github.com/ateucher/4d463dfb90171957c071ee2f67484390) along with [this script](https://gist.github.com/ateucher/491732b73b0a7c74752115faa88f998a) to prompt you when you `git clone` or `git init`.
-
 ## PostgreSQL/PostGIS set-up:
 
 Copy and paste (and hit return) the following script, which will set environment variables/create aliases that are used often for postgis stuff:
