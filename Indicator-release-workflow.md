@@ -25,7 +25,7 @@ Note: there are some useful data prep scripting already completed for many indic
 * Update data catalogue with latest data (Add detail) 
 
 ## 3) Release
-* Advice GESEPE of new data output  
+* Advice GCPE of new data output  
 * Finalise Github repro - Pull request for branch in github to merge into master 
 * Shift from Dev site to "real" site. 
 * tweet the latest data release. 
