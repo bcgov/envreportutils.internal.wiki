@@ -13,16 +13,23 @@ Note: there are some useful data prep scripting already completed for many indic
 * Finalize figures and text (easy!) 
 * Review outputs with client/ data custodian
 
-
 ## 2) Reporting 
 
 * Update R-markdown report (Github repo)
 * Update www development site material 
+
 1. Update HTML output on the wwwd development site (ie. wwwd.env.gov.bc.ca\envwwd\soe\indicators\sustainability\ ) 
 2. Generate final pdf version and save to print_version folder (ie. envwwd\soe\indicators\sustainability\print_ver) 
 3. Generate final svg figures and save to images folder (envwwd\soe\indicators\sustainability\images) 
 
+* Update data catalogue with latest data (Add detail) 
 
-## 3) Release 
- 
+## 3) Release
+* Advice GESEPE of new data output  
+* Finalise Github repro - Pull request for branch in github to merge into master 
+* Shift from Dev site to "real" site. 
+* tweet the latest data release. 
+
+
+
  
