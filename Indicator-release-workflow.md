@@ -1,6 +1,6 @@
 # Summary 
 
-This workflow describes steps to update an existing state of environment indicator with additional data. For example annual updates of greenhouse gas emissions (sustainability indicator). This is broken in to data preparation, analysis and data visualization, reporting and release sections.
+This workflow describes steps to update an existing State of Environment indicator with additional data. For example annual updates of greenhouse gas emissions (sustainability indicator). The steps are broken in to data preparation, analysis and data visualization, reporting and release sections.
 
 ## 1) Data Preparation, Analysis and Data Visualization
 * Obtain newest data
@@ -11,16 +11,14 @@ Note: there are some useful data prep scripting already completed for many indic
 [snippets ](https://github.com/bcgov/envreportbc-snippets)
 
 * Finalize figures and text (easy!) 
-* Review outputs with client/ data custodian
+* Review outputs with client/ data custodian.
 
 ## 2) Reporting 
 
-* Update R-markdown report (Github repo)
-* Update www development site material 
-
-1. Update HTML output on the wwwd development site (ie. wwwd.env.gov.bc.ca\envwwd\soe\indicators\sustainability\ ) 
-2. Generate final pdf version and save to print_version folder (ie. envwwd\soe\indicators\sustainability\print_ver) 
-3. Generate final svg figures and save to images folder (envwwd\soe\indicators\sustainability\images) 
+* Update HTML output on the wwwd development site (ie. wwwd.env.gov.bc.ca\envwwd\soe\indicators\sustainability\ ) 
+* Update the Rmd file with HTML text and static map plots.
+* Generate final pdf version and save to print_version folder (ie. envwwd\soe\indicators\sustainability\print_ver) 
+* Generate final svg figures and save to images folder (envwwd\soe\indicators\sustainability\images) 
 
 * Update data catalogue with latest data (Add detail) 
 
