@@ -65,6 +65,6 @@ $ git push origin
 * save a copy of the latest release in the indicator folder on pickaxe: ie: 
 _O:\Operations ORCS\Indicators\sustainability\GHGemissions\2019\ghg-emissions-indicator_ ) 
 
-
-
+## 9) Spread the word: 
+* email notification to the ADM and anyone else involved. 
 * tweet the latest data release. 	
