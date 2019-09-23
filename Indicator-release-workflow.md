@@ -27,73 +27,42 @@ Note: there are some useful data prep scripting already completed for many indic
 
 ## 4) Update data catalogue
 * Log into [data catalogue](https://logon7.gov.bc.ca/clp-cgi/int/logon.cgi?flags=1000:1,0&TARGET=$SM$https%3a%2f%2fapps%2egov%2ebc%2eca%2fint%2feas%2flogin%2ejsp) and click the spanner button to change record.
-* Archive the old data set by saving a copy of the previous iteration (ie csv and metadata file). Save this to a local location. In the BC data catalogue Archive add a new record and save the previous version of data (you saved in the previous step). This includes: 
-                ○ Add resources ( select the files) 
-		○ For small data sources:  Dcatalogue Data store
-		○ Resource update - Unplanned 
-		○ Resources Type - Data 
+* Archive the old data set by saving a copy of the previous iteration (ie csv and metadata file). Save this to a local location. In the BC data catalogue Archive add a new record and save the previous version of data (you saved in the previous step). This includes: Add resources ( select the files), for small data sources:  catalogue Data store,  Resource update - Unplanned, Resources Type - Data. 
 * Add the new data to the BC data Catalogue. Log into data catalogue and click the spanner button to change record. 
 * Update the text to reflect the newest year or date of update. (ie change 2017 to 2018, etc.) and update the latest datasets. 
 * Test you can access both the previous and new data sets. 
 	
 ## 5) Update Github 
-* update script to reflect data pulled directly from the data catalogue, committ and push latest to github. 
-
-
-
-
-
- Finalise Github repro - Pull request for branch in github to merge into master 
-* Shift from Dev site to "real" site. 
-* tweet the latest data release. 
-
-Data catalogue 
-	- Pull down the old data and catalogue
-	- Change record (log in and use spanner) udaate the text 
-	- Save the old archieve data to XXXXXXXX
-	
-	- Update the data record (manage on the top row) - upload the new csv and edit the years etc . 
-	- Ie data and metadata record. 
-	- In the BC data cataloge Archieve 
-		○  add the data and metadata tables: 
-	
-		○ Add resources ( select the files) 
-		○ For small data sources: use Dcatalogue Data store
-		○ Resource update - Unplanned 
-		○ Resources Type - Data 
-		
-
-Github : 
-Ensure the files are all commmitted. 
-Update to the data on the bc data catalogue 
-Run script to double check the outputs 
-Commit
-Pull request 
-
-
-Release by command  line 
-Check the date of release on print version $MONTH) 
+* Update script to reflect data pulled directly from the data catalogue, run script to double check the outputs. Commit and push latest to github. 
+* Ensure all files are up-to-date on github repo.  *** check the dates on release document *** 
+* Create a pull request and merge to master. 
+* Create a release note via command line: 
 $ git pull 
 $ git tag -a "Update2019" -m "2019 up to date with 2017 data" 
 $ git push origin 
+* Delete branch 
 
-Delete branch 
+## update HTML site
+* check HTML development site. 
+* Generate a print version and save with the html link. 
+
+## 6) Update Indicator Pages (CMS lite). 
+* In CMSlite: create a new asset by uploading the print version of the previous iteration. 
+* Publish asset. 
+* In the content tab navigate to the **previous reports and indicators page**. Update the previous years hyperlink to link to the asset you created above. Add a row for the newest release and add a hyperlink to the indicator site. 
+* Update the indicator landing page; (i.e. sustainability for ghg emissions).  
+* Update the main page side bar (latest update). 
+* Check links (these will show link to previous as you have not yet published to the dev site). 
 
 
+* Shift from Dev site to "real" site. 
+* tweet the latest data release. 
 
-Indicator page : 
-Update everything onto the development site.
-Generate a print version and save with the html link 
+		
 
+Push to the production site and double check all the links are available. 
 
-Move to the test server file by file 
-Soe_wwwt 
-Check all the links and the print version download option .
-Archieve the previous version by saving that here XXXXXXXpickaxe susteainabailiyu  
+Publish the cms lite updates 
 
-Clean up the old versions from dev and test site. 
-Check there is no old stuff in the 
-
-Upload the sustainability folder to the web- 
 
  
