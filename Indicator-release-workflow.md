@@ -68,20 +68,20 @@ $ git push origin
 ```
 * Delete branch 
 
-## 7) Publish HTML site (TEST to PROD)
+## 8) Publish HTML site (TEST to PROD)
 * log into production site (Andy T or Grace K currently have permissions). 
 * update to the level of folder required: i.e. sustainability folder.
 
-## 8) Publish Gov2.0 pages (CMSLite
+## 9) Publish Gov2.0 pages (CMSLite
 * Publish asset (previous version's print version PDF).
 * Publish Previous Reports and Indicators page
 * Publish Home page (right column box - Latest Updates)
 * Publish Topic page
 
-## 8) save copy of github files on 
+## 10) save copy of github files on 
 * save a copy of the latest release in the indicator folder on pickaxe: ie: 
 _O:\Operations ORCS\Indicators\sustainability\GHGemissions\2019\ghg-emissions-indicator_ ) 
 
-## 9) Spread the word: 
+## 11) Spread the word: 
 * email notification to the ADM and anyone else involved. 
-* tweet the latest data release. 	
+* tweet the latest release. 	
