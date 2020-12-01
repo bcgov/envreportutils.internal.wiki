@@ -69,7 +69,7 @@ $ git push origin
 * Delete branch 
 
 ## 8) Publish HTML site (TEST to PROD)
-* log into production site (Andy T or Grace K currently have permissions). 
+* log into IMB web posting tool (Andy T or Grace K currently have permissions). 
 * update to the level of folder required: i.e. sustainability folder.
 
 ## 9) Publish Gov2.0 pages (CMSLite
