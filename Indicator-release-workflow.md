@@ -38,7 +38,7 @@ Note: there are some useful data prep scripting already completed for many indic
 ## 5) Update Gov 2.0 Pages (CMS lite QA environment). 
 
 * In CMSlite: create a new asset by uploading the print version of the previous iteration. 
-* Update Previous Reports and Indicatos page:
+* Update Previous Reports and Indicators page:
   - In the content tab navigate to the **previous reports and indicators page**. Update the previous years hyperlink to link to the asset you created above. Add a row for the newest release and add a hyperlink to the indicator site. 
 * Update the Topic page; (i.e. sustainability for ghg emissions)
   - Add (or move to the top) link to new/updated indicator with publication year
