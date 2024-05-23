@@ -4,7 +4,7 @@ This workflow describes steps to update an existing State of Environment indicat
 
 ## 1) Data Preparation, Analysis and Data Visualization
 * Obtain newest data
-* Create a new branch on github repository (ie Updates_2019)
+* Create a new branch on github repository (ie Updates_2024)
 * Adjust R script to input additional data and push to github
 
 Note: there are some useful data prep scripting already completed for many indicators. These can be found on the envreportbc github page under
@@ -15,20 +15,20 @@ Note: there are some useful data prep scripting already completed for many indic
 
 ## 2) Reporting 
 
-* Update HTML output on the wwwd development site (ie. wwwd.env.gov.bc.ca\envwwd\soe\indicators\sustainability\ ) 
+* Update HTML output on the wwwd development site (ie. question.bcgov\envwwwd\soe\indicators\sustainability\ ) 
 * Update the Rmd file with HTML text and static map plots.
 * Generate and embed dynamic visualization (e.g., Shiny App or R Markdown visualization) as iFrame
-* Generate final pdf version and save to print_version folder (ie. envwwd\soe\indicators\sustainability\print_ver) 
-* Generate final svg figures and save to images folder (envwwd\soe\indicators\sustainability\images)
+* Generate final pdf version and save to print_version folder (ie. question.bcgov\envwwwd\soe\indicators\sustainability\print_ver) 
+* Generate final svg figures and save to images folder (question.bcgov\envwwwd\soe\indicators\sustainability\images)
 
 ## 3) Approvals and Release
 
-* Get approval from ED (KMB) and partnering ED and ADM(s) if required
-* Get approval of GCPE
+* Get approval from ED (EPD) and partnering ED and ADM(s) if required
+* Get approval from GCPE (Laura.Stovel@gov.bc.ca current contact - 2024/05/23)
 
 ## 4) Update HTML DEV to TEST
 * remove any old or testing files from development site and test all links and outputs. 
-* Move files from development to test server (Soe_wwwd to wwwt). (helpful to shift files individually to ensure no testing code):
+* Move files from development to test server (question.bcgov\envwwwd to question.bcgov\envwwwt). (helpful to shift files individually to ensure no testing code):
   - main html file
   - (optional) visualization file (html) or folder
   - image files in `images/`
@@ -69,7 +69,7 @@ $ git push origin
 * Delete branch 
 
 ## 8) Publish HTML site (TEST to PROD)
-* log into IMB web posting tool (Andy T or Grace K currently have permissions). 
+* move files from question.bcgov\envwwwt to answer.bcgov\envwww (question to answer server)
 * update to the level of folder required: i.e. sustainability folder.
 
 ## 9) Publish Gov2.0 pages (CMSLite
