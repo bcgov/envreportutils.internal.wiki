@@ -1,6 +1,6 @@
 # Summary 
 
-This workflow describes steps to update an existing State of Environment indicator with additional data. For example annual updates of greenhouse gas emissions (sustainability indicator). The steps are broken in to data preparation, analysis and data visualization, reporting and release sections.
+This workflow describes steps to update an existing Environmental Reporting indicator with additional data. For example annual updates of greenhouse gas emissions (sustainability indicator). The steps are broken in to data preparation, analysis and data visualization, reporting and release sections.
 
 ## 1) Data Preparation, Analysis and Data Visualization
 * Obtain newest data
@@ -24,7 +24,7 @@ Note: there are some useful data prep scripting already completed for many indic
 ## 3) Approvals and Release
 
 * Get approval from ED (EPD) and partnering ED and ADM(s) if required
-* Get approval from GCPE (Laura.Stovel@gov.bc.ca current contact - 2024/05/23)
+* Get approval from GCPE (matthew.borghese@gov.bc.ca current contact - 2024/09/16)
 
 ## 4) Update HTML DEV to TEST
 * remove any old or testing files from development site and test all links and outputs. 
@@ -56,7 +56,7 @@ Note: there are some useful data prep scripting already completed for many indic
 
 ## 7) Update GitHub 
 
-* Update script to reflect data pulled directly from the data catalogue, run script to double check the outputs. Commit and push latest editsto github.
+* Update script to reflect data pulled directly from the data catalogue, run script to double check the outputs. Commit and push latest edits to github.
 * Clean up `README.[R]md`
 * Ensure all files are up-to-date on github repo.  *** check the dates on release document ***
 * Create a pull request and merge to master.
