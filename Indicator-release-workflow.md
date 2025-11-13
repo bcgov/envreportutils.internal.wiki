@@ -24,7 +24,7 @@ Note: there are some useful data prep scripting already completed for many indic
 ## 3) Approvals and Release
 
 * Get approval from ED (EPD) and partnering ED and ADM(s) if required
-* Get approval from GCPE (nicole.rogers@gov.bc.ca current contact - 2024/09/16)
+* Get approval from GCPE (nicole.rogers@gov.bc.ca current contact - 2025/11/13)
 
 ## 4) Update HTML DEV to TEST
 * remove any old or testing files from development site and test all links and outputs. 
